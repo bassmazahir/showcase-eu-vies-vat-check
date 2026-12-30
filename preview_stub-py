@@ -1,0 +1,26 @@
+"""
+Showcase: EU VIES VAT Check — Non-executable portfolio preview.
+All rights reserved. Full validation pipeline is stored in a private repository.
+"""
+
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class EuSupplierRecord:
+    supplier_id: str
+    country_code: str
+    raw_vat_number: str
+    invoice_currency: str
+    last_checked_date: str
+
+def normalize_eu_vat(country_code: str, raw_vat: str) -> str:
+    """Example helper kept visible to show coding style."""
+    prefix = country_code.strip().upper()
+    cleaned = "".join(ch for ch in raw_vat.strip().upper() if ch.isalnum())
+    return cleaned if cleaned.startswith(prefix) else f"{prefix}{cleaned}"
+
+def validate_vies_queue(suppliers: list[EuSupplierRecord]) -> None:
+    """Core DuckDB SQL format and expiry checks omitted from public preview."""
+    raise NotImplementedError(
+        "Private module: full EU VIES VAT validation rules are kept in a private repository."
+    )
